@@ -1,0 +1,17 @@
+version: '3.8'
+services:
+  web-service:
+    build: ./my-web
+    ports:
+      - "8098:80"
+
+  nginx-service:
+    image: nginx:alpine
+    ports:
+      - "80:80"
+
+  client-service:
+    image: curlimages/curl:latest
+    depends_on:
+      - web-service
+    command: sh -c "while true; do curl -s http://web-service/; sleep 5; done"
